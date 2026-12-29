@@ -273,6 +273,100 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
 .cat .ic{width:26px;height:26px;color:var(--c)}
 .cat[aria-checked="true"]{border-color:var(--c);color:var(--txt);background:color-mix(in srgb,var(--c) 14%,var(--s1))}
 
+/* ---------- carimbos (antes da viagem) ---------- */
+.selo-pago{display:block;width:66px;height:66px;overflow:visible;color:var(--ok);fill:none}
+.selo-nao{display:inline-block;padding:3px 9px;border:2px dashed #FB7185;border-radius:6px;color:#FB7185;font-size:13px;font-weight:800;letter-spacing:.06em;white-space:nowrap;transform:rotate(-5deg)}
+.pre-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--linha)}
+.pre-item:first-child{border-top:none;padding-top:0}
+.pre-item:last-child{padding-bottom:0}
+.pre-item .item-main{grid-template-columns:44px minmax(0,1fr)}
+.pre-lado{display:flex;flex-direction:column;align-items:flex-end}
+.selo-btn{display:flex;align-items:center;justify-content:flex-end;min-width:66px;min-height:44px;padding:0;border:none;background:none;cursor:pointer}
+.selo-btn.bateu .selo-pago{animation:carimbar .22s ease-out}
+@keyframes carimbar{from{scale:1.6;opacity:.2}}
+.pre-duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pre-duas .rot{font-weight:600}
+.pre-duas strong{display:block;margin-top:4px;font-size:clamp(19px,6vw,25px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pre-duas .moeda{font-size:13px}
+.segmento.tres{grid-template-columns:.9fr 1fr 1.25fr}
+.segmento.tres button{padding:0 2px;font-size:14px;font-weight:700;white-space:nowrap}
+.segmento.tres button[aria-pressed="true"]{background:var(--ac);color:var(--ac-ink)}
+.situacao{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.situacao button{display:grid;place-items:center;min-height:112px;border:1.5px solid transparent;border-radius:16px;background:var(--s1);cursor:pointer}
+.situacao button[aria-checked="true"]{border-color:var(--c);background:var(--s2)}
+.situacao .selo-pago{width:88px;height:88px}
+.situacao .selo-nao{font-size:15px}
+
+/* ---------- roteiro ---------- */
+.segmento{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:16px;padding:4px;border-radius:16px;background:var(--s1)}
+.segmento button{min-height:44px;border:none;border-radius:12px;background:transparent;color:var(--txt);font-size:15px;font-weight:600;cursor:pointer}
+.segmento button[aria-selected="true"]{background:var(--ac);color:var(--ac-ink);font-weight:700}
+.rot-dias{display:flex;gap:8px;margin:16px -18px 0;padding:3px 18px;overflow-x:auto;scrollbar-width:none}
+.rot-dias::-webkit-scrollbar{display:none}
+.rot-dia{flex:none;width:54px;height:64px;padding:0;border:none;border-radius:16px;background:var(--s1);color:var(--txt);cursor:pointer}
+.rot-dia span{display:block;font-size:12px;font-weight:600}
+.rot-dia b{display:block;margin-top:1px;font-size:21px;font-weight:800}
+.rot-dia[aria-pressed="true"]{background:var(--ac);color:var(--ac-ink)}
+.rot-dia.vago:not([aria-pressed="true"]){color:var(--mut)}
+.rot-topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut)}
+.rot-topo strong{color:var(--txt);font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rot-tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:14px;border-top:2px dashed var(--linha2)}
+.rot-tipos span{display:block;font-size:12.5px;font-weight:600;color:var(--c)}
+.rot-tipos strong{display:block;margin-top:2px;font-size:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.linha-tempo{margin-top:18px}
+.parada{display:grid;grid-template-columns:46px 36px minmax(0,1fr);gap:10px}
+.parada-h{padding-top:8px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.parada-ic{display:flex;flex-direction:column;align-items:center}
+.parada-ic .cat-ic{width:36px;height:36px;border-radius:12px}
+.parada-ic .cat-ic .ic{width:19px;height:19px}
+.parada-ic::after{content:"";flex:1;width:2px;min-height:10px;background:var(--linha2)}
+.parada:last-child .parada-ic::after{background:transparent}
+.parada-corpo{padding-bottom:16px;min-width:0}
+.parada-main{display:block;width:100%;min-height:36px;padding:6px 0 4px;border:none;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.parada-t{font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.parada-s{margin-top:3px;font-size:13px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
+.preco-linha{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:14px;color:var(--mut)}
+.preco-linha strong{color:var(--txt);font-size:15px;font-variant-numeric:tabular-nums}
+.preco-linha button{min-height:44px;padding:0 0 0 12px;border:none;background:none;color:var(--ac);font:inherit;font-weight:600;cursor:pointer}
+.preco-linha .ok{color:var(--ok);font-weight:600}
+.import-botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.import-botoes .link-btn{margin-top:0;min-height:56px}
+.import-botoes .link-btn .ic{color:var(--ac)}
+.import-botoes .link-btn:disabled{opacity:.55;cursor:progress}
+.rot-resumo-linha{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:54px;padding:4px 0;border:none;border-top:1px solid var(--linha);background:none;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.rot-resumo-linha span:first-child{color:var(--mut);font-size:14px}
+.rot-resumo-linha b{font-weight:600;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rot-resumo-linha strong{font-variant-numeric:tabular-nums}
+.proximo{margin-top:22px;padding:20px;border-radius:var(--raio-g);background:var(--ac);color:var(--ac-ink)}
+.proximo-topo{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
+.proximo h2{margin:8px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.proximo p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.proximo-botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.proximo-botoes a,.proximo-botoes button{display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid var(--ac-ink);border-radius:14px;background:transparent;color:var(--ac-ink);font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.proximo-botoes a{background:var(--ac-ink);color:#FFE3B0}
+.previsto{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:14px;border-top:1px solid var(--linha)}
+.pr-linha{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;min-height:46px;border-top:1px solid var(--linha);font-size:15px;font-variant-numeric:tabular-nums}
+.pr-linha:first-child{border-top:none}
+.pr-linha span{color:var(--mut)}
+.rev{padding:14px 0;border-top:1px solid var(--linha)}
+.rev:first-child{border-top:none;padding-top:0}
+.rev-topo{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center}
+.rev-topo input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--ac)}
+.rev-topo input[type=text]{min-height:48px;margin:0;padding:0 12px;font-size:16px;font-weight:600;background:var(--s2)}
+.rev-campos{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px;margin:8px 0 0 38px}
+.rev-campos select,.rev-campos input{min-height:46px;margin:0;padding-left:12px;font-size:15px;background-color:var(--s2)}
+.rev-campos input{padding:0 8px}
+.rev-campos input::-webkit-calendar-picker-indicator{margin-left:0}
+.rev-campos .falta{border-color:var(--atencao)}
+.rev-info{margin:8px 0 0 38px;font-size:13px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
+.rev-info b{color:var(--txt)}
+.rev.fora .rev-campos,.rev.fora .rev-info,.rev.fora input[type=text]{opacity:.5}
+.menu-linha{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;margin-top:12px;padding:0 18px;border:none;border-radius:var(--raio-m);background:var(--s1);color:var(--txt);font:inherit;text-align:left;cursor:pointer}
+.menu-linha div:nth-child(2){flex:1}
+.menu-linha strong{display:block;font-size:17px}
+.menu-linha small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
+.menu-linha .chev{width:20px;height:20px;color:var(--mut)}
+
 @media (prefers-reduced-motion:reduce){
   .arco,.total-barra b{transition:none}
   .btn:active{transform:none}
@@ -321,6 +415,44 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></symbol>
   <symbol id="i-cambio" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
   <symbol id="i-gorjeta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4.1 0 1.1-1.1 2-2.6 2-1.1 0-2.1-.5-2.6-1.3M12 6.5V8M12 16v1.5"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-vaga" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="3"/><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3"/></symbol>
+  <filter id="tinta0" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="onda"/>
+    <feDisplacementMap in="SourceGraphic" in2="onda" scale="5" xChannelSelector="R" yChannelSelector="G" result="torto"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="23" result="grao"/>
+    <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 5" result="falhas"/>
+    <feComposite in="torto" in2="falhas" operator="in" result="gasto"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="43" result="mancha"/>
+    <feColorMatrix in="mancha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -3 0 0 2.75" result="pressao"/>
+    <feComposite in="gasto" in2="pressao" operator="in"/>
+  </filter>
+  <filter id="tinta1" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="8" result="onda"/>
+    <feDisplacementMap in="SourceGraphic" in2="onda" scale="5" xChannelSelector="R" yChannelSelector="G" result="torto"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="28" result="grao"/>
+    <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 5" result="falhas"/>
+    <feComposite in="torto" in2="falhas" operator="in" result="gasto"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="48" result="mancha"/>
+    <feColorMatrix in="mancha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -3 0 0 2.75" result="pressao"/>
+    <feComposite in="gasto" in2="pressao" operator="in"/>
+  </filter>
+  <filter id="tinta2" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="14" result="onda"/>
+    <feDisplacementMap in="SourceGraphic" in2="onda" scale="5" xChannelSelector="R" yChannelSelector="G" result="torto"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="34" result="grao"/>
+    <feColorMatrix in="grao" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 5" result="falhas"/>
+    <feComposite in="torto" in2="falhas" operator="in" result="gasto"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="54" result="mancha"/>
+    <feColorMatrix in="mancha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -3 0 0 2.75" result="pressao"/>
+    <feComposite in="gasto" in2="pressao" operator="in"/>
+  </filter>
+  <symbol id="i-carimbo" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="45" stroke-width="5"/><circle cx="50" cy="50" r="37.5" stroke-width="2"/><path d="M24 33h52M24 67h52" stroke-width="2.5"/></g>
+    <path d="M50 17l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.7 5.4-.7zM50 69l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.7 5.4-.7z" fill="currentColor" stroke="none"/>
+    <text x="50" y="61" text-anchor="middle" textLength="70" lengthAdjust="spacingAndGlyphs" fill="currentColor" stroke="currentColor" stroke-width="1.6" font-size="31" font-weight="900" font-family="'Arial Black',Roboto,Arial,sans-serif">PAGO</text>
+  </symbol>
   <symbol id="i-outros" viewBox="0 0 24 24"><path d="M8.3 8.4a3.7 3.7 0 1 1 5.5 3.3c-1.1.6-1.8 1.4-1.8 2.6v.9" stroke-width="2.2"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
@@ -424,6 +556,8 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
   <div id="dias-barra" class="dias-barra" role="img" aria-label="Progresso dos dias da viagem"></div>
   <div class="dias-legenda"><span id="h-dia"></span><span id="h-restam"></span></div>
 
+  <div id="proximo" class="proximo" style="display:none"></div>
+
   <div id="card-teto" class="ticket">
     <div class="ticket-topo">
       <div class="ticket-valor">
@@ -440,6 +574,10 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
     <div class="ticket-base">
       <div><div class="rot">Já gasto hoje</div><strong id="gasto-hoje"></strong></div>
       <div><div class="rot">Restante hoje</div><strong id="restante-hoje"></strong></div>
+      <div id="previsto" class="previsto" style="display:none">
+        <div><div class="rot">Ainda previsto no roteiro</div><strong id="pv-falta"></strong></div>
+        <div><div class="rot">Sobra depois do roteiro</div><strong id="pv-sobra"></strong></div>
+      </div>
     </div>
   </div>
 
@@ -457,7 +595,7 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
   </div>
 
   <button id="bloco-pre" class="bloco bloco-link" type="button">
-    <div class="bloco-topo"><h2>Pagos antes da viagem</h2><svg class="ic chev"><use href="#i-chevron"/></svg></div>
+    <div class="bloco-topo"><h2>Antes da viagem</h2><svg class="ic chev"><use href="#i-chevron"/></svg></div>
     <div id="pre-resumo"></div>
   </button>
 
@@ -465,6 +603,11 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
     <div class="bloco-topo"><h2>Gastos de hoje</h2><span id="lista-total"></span></div>
     <div id="lista"></div>
     <button id="btn-todos" class="link-btn" type="button"><svg class="ic"><use href="#i-lista"/></svg>Ver todos os gastos</button>
+  </div>
+
+  <div class="bloco" id="bloco-pr" style="display:none">
+    <div class="bloco-topo"><h2>Previsto e real</h2><span>previsto, real</span></div>
+    <div id="pr-lista"></div>
   </div>
 
   <div class="bloco" id="bloco-cat" style="display:none">
@@ -532,24 +675,24 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
 <section id="tela-pre" class="tela">
   <div class="barra-app">
     <button id="pre-voltar" class="icone-btn" type="button" aria-label="Voltar"><svg class="ic"><use href="#i-voltar"/></svg></button>
-    <h2>Pagos antes da viagem</h2>
+    <h2>Antes da viagem</h2>
   </div>
 
   <div class="bloco" style="margin-top:4px">
-    <div class="rot">Total pago antes da viagem</div>
-    <div class="teto" id="pre-total"></div>
-    <div class="resumo-linhas" style="margin-top:16px">
-      <div><div class="rot">Dinheiro</div><strong id="pre-din"></strong></div>
-      <div><div class="rot">Cartão</div><strong id="pre-car"></strong></div>
+    <div class="pre-duas">
+      <div><div class="rot" style="color:var(--ok)">Já pago</div><strong id="pre-pago"></strong></div>
+      <div><div class="rot" style="color:#FB7185">Falta pagar</div><strong id="pre-falta"></strong></div>
     </div>
-    <div class="custo"><span>Custo total da viagem</span><strong id="pre-custo"></strong></div>
-    <p class="nota">Estes pagamentos não entram no orçamento nem no teto do dia. O custo total soma estes valores aos gastos feitos durante a viagem.</p>
+    <div class="mini" style="--c:var(--ok);margin-top:16px"><b id="pre-barra"></b></div>
+    <div class="custo" style="border-top:none;padding-top:0"><span>Total antes da viagem</span><strong id="pre-total"></strong></div>
+    <div class="custo" style="margin-top:14px"><span>Custo total da viagem</span><strong id="pre-custo"></strong></div>
+    <p class="nota" id="pre-nota"></p>
   </div>
 
-  <div class="bloco">
-    <div class="bloco-topo"><h2>Pagamentos</h2><span id="pre-qtd"></span></div>
-    <div id="pre-lista"></div>
-  </div>
+  <div id="pre-filtros" class="segmento tres" role="group" aria-label="Filtrar pagamentos"></div>
+
+  <div class="bloco"><div id="pre-lista"></div></div>
+  <p class="nota" id="pre-dica">Toque no carimbo para trocar entre pago e não pago.</p>
 
   <div class="acao">
     <button id="btn-novo-pre" class="btn" type="button"><svg class="ic"><use href="#i-plus"/></svg>Pagamento</button>
@@ -576,16 +719,19 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
     <div id="p-conv-res" class="conv-res"></div>
   </div>
 
+  <div class="sec-titulo" id="p-sit-rot">Situação</div>
+  <div id="p-situacao" class="situacao" role="radiogroup" aria-labelledby="p-sit-rot"></div>
+
   <div class="sec-titulo" id="p-forma-rot">Forma de pagamento</div>
   <div id="p-formas" class="formas" role="radiogroup" aria-labelledby="p-forma-rot"></div>
 
-  <div class="sec-titulo" id="p-tipo-rot">O que foi pago</div>
+  <div class="sec-titulo" id="p-tipo-rot">Tipo</div>
   <div id="p-tipos" class="cats" role="radiogroup" aria-labelledby="p-tipo-rot"></div>
 
   <label for="p-desc">Descrição (opcional)
     <input id="p-desc" type="text" placeholder="Voo Vancouver–Los Angeles, hotel..." autocomplete="off">
   </label>
-  <label for="p-data">Data do pagamento
+  <label for="p-data"><span id="p-data-rot">Data do pagamento</span>
     <input id="p-data" type="date">
   </label>
   <div id="p-erro" class="erro" role="alert"></div>
@@ -594,6 +740,120 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
   <div class="acao">
     <button id="p-salvar" class="btn" type="button">Salvar</button>
   </div>
+</section>
+
+<!-- Tela: roteiro da viagem -->
+<section id="tela-roteiro" class="tela">
+  <div class="viagem" style="padding-top:22px">
+    <h1>Roteiro</h1>
+    <div class="periodo" id="rot-periodo" style="padding-left:0;margin-top:6px"></div>
+  </div>
+  <div class="segmento" role="tablist" aria-label="Ver o roteiro">
+    <button id="rot-aba-dia" type="button" role="tab" aria-selected="true">Dia a dia</button>
+    <button id="rot-aba-tudo" type="button" role="tab" aria-selected="false">Viagem toda</button>
+  </div>
+
+  <div id="rot-visao-dia">
+    <div id="rot-dias" class="rot-dias" role="group" aria-label="Dias da viagem"></div>
+    <div class="bloco" id="rot-card">
+      <div class="bloco-topo" style="margin-bottom:6px"><h2 id="rot-data"></h2><span id="rot-qtd"></span></div>
+      <div class="rot-topo"><span>Falta pagar (estimativa)</span><strong id="rot-total"></strong></div>
+      <div class="rot-tipos" id="rot-tipos"></div>
+    </div>
+    <div id="rot-lista" class="linha-tempo"></div>
+    <button id="rot-add" class="scan-btn" type="button"><svg class="ic"><use href="#i-plus"/></svg>Adicionar parada</button>
+  </div>
+
+  <div id="rot-visao-tudo" style="display:none">
+    <div class="bloco">
+      <div class="rot">Falta pagar (estimativa)</div>
+      <div class="teto" id="rot-geral"></div>
+      <div id="rot-geral-tipos"></div>
+    </div>
+    <div class="bloco">
+      <div class="bloco-topo" style="margin-bottom:10px"><h2>Por dia</h2></div>
+      <div id="rot-por-dia"></div>
+    </div>
+  </div>
+
+  <div class="bloco" id="rot-importar">
+    <h2>Importar roteiro pronto</h2>
+    <p class="nota" style="margin-top:6px">Envie um PDF, uma planilha (XLS, XLSX ou CSV) ou uma foto. Você confere tudo antes de salvar.</p>
+    <div class="import-botoes">
+      <button id="imp-btn-arq" class="link-btn" type="button"><svg class="ic"><use href="#i-subir"/></svg>Arquivo</button>
+      <button id="imp-btn-foto" class="link-btn" type="button"><svg class="ic"><use href="#i-camera"/></svg>Foto</button>
+    </div>
+    <input id="imp-arq" type="file" accept=".pdf,.xls,.xlsx,.xlsm,.csv,.ods,application/pdf,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+    <input id="imp-foto" type="file" accept="image/*" multiple hidden>
+    <div id="imp-status" class="scan-status" role="status" aria-live="polite"></div>
+    <button id="imp-modelo" class="mini-link" type="button"><svg class="ic"><use href="#i-baixar"/></svg>Baixar modelo de planilha</button>
+  </div>
+</section>
+
+<!-- Tela: conferir a importação -->
+<section id="tela-importar" class="tela">
+  <div class="barra-app">
+    <button id="imp-voltar" class="icone-btn" type="button" aria-label="Voltar"><svg class="ic"><use href="#i-voltar"/></svg></button>
+    <h2>Conferir roteiro</h2>
+  </div>
+  <p class="dica" id="imp-resumo"></p>
+  <div id="imp-modo-box" style="display:none">
+    <div class="segmento" role="radiogroup" aria-label="O que fazer com o roteiro atual">
+      <button id="imp-juntar" type="button" role="radio" aria-selected="true" aria-checked="true">Juntar ao atual</button>
+      <button id="imp-trocar" type="button" role="radio" aria-selected="false" aria-checked="false">Trocar o atual</button>
+    </div>
+  </div>
+  <div class="bloco" id="imp-lista"></div>
+  <div id="imp-erro" class="erro" role="alert"></div>
+  <div class="acao"><button id="imp-salvar" class="btn" type="button"></button></div>
+</section>
+
+<!-- Tela: parada do roteiro -->
+<section id="tela-rot-item" class="tela">
+  <div class="barra-app">
+    <button id="ri-voltar" class="icone-btn" type="button" aria-label="Voltar"><svg class="ic"><use href="#i-voltar"/></svg></button>
+    <h2 id="ri-titulo-tela">Nova parada</h2>
+  </div>
+  <label for="ri-titulo" style="margin-top:4px">Atração ou parada
+    <input id="ri-titulo" type="text" placeholder="SeaWorld, almoço, hotel..." autocomplete="off" maxlength="120">
+  </label>
+  <div class="grade2">
+    <label for="ri-data">Dia <input id="ri-data" type="date"></label>
+    <label for="ri-hora">Hora (opcional) <input id="ri-hora" type="time"></label>
+  </div>
+  <label for="ri-end">Endereço para o Maps (opcional)
+    <input id="ri-end" type="text" autocomplete="off" maxlength="160">
+  </label>
+  <div class="form-card">
+    <div class="form-sub">Estimativa de preço em <span id="ri-moeda"></span></div>
+    <div class="grade2">
+      <label for="ri-ing">Ingresso por pessoa <input id="ri-ing" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+      <label for="ri-pes">Pessoas <input id="ri-pes" type="text" inputmode="numeric" placeholder="1" autocomplete="off"></label>
+      <label for="ri-ref">Refeição (total) <input id="ri-ref" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+      <label for="ri-est">Estacionamento <input id="ri-est" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+    </div>
+    <label class="check" for="ri-pago"><input id="ri-pago" type="checkbox">Ingresso já comprado</label>
+    <div class="gj-res"><div class="total"><span>Falta pagar</span><strong id="ri-total"></strong></div></div>
+  </div>
+  <label for="ri-obs">Observação (opcional)
+    <input id="ri-obs" type="text" autocomplete="off" maxlength="300">
+  </label>
+  <div id="ri-erro" class="erro" role="alert"></div>
+  <button id="ri-apagar" class="apagar-btn" type="button"><svg class="ic"><use href="#i-lixo"/></svg>Apagar parada</button>
+  <div class="acao"><button id="ri-salvar" class="btn" type="button">Salvar</button></div>
+</section>
+
+<!-- Tela: mais -->
+<section id="tela-mais" class="tela">
+  <div class="barra-app"><h2>Mais</h2></div>
+  <button id="mais-calc" class="menu-linha" type="button" style="margin-top:4px">
+    <div class="cat-ic" style="--c:#34D399"><svg class="ic"><use href="#i-calc"/></svg></div>
+    <div><strong>Calculadoras</strong><small>Câmbio e gorjeta</small></div><svg class="ic chev"><use href="#i-chevron"/></svg>
+  </button>
+  <button id="mais-config" class="menu-linha" type="button">
+    <div class="cat-ic" style="--c:#94A3B8"><svg class="ic"><use href="#i-ajustes"/></svg></div>
+    <div><strong>Ajustes</strong><small>Viagem, orçamento, câmbio e backup</small></div><svg class="ic chev"><use href="#i-chevron"/></svg>
+  </button>
 </section>
 
 <!-- Tela: calculadoras -->
@@ -644,10 +904,10 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
 
 <nav id="dock" class="dock" aria-label="Navegação" hidden>
   <button class="dk" type="button" data-aba="tela-hoje" style="--c:#FFB547"><b><svg class="ic"><use href="#i-casa"/></svg></b><span>Hoje</span></button>
-  <button class="dk" type="button" data-aba="tela-todos" style="--c:#38BDF8"><b><svg class="ic"><use href="#i-lista"/></svg></b><span>Gastos</span></button>
+  <button class="dk" type="button" data-aba="tela-roteiro" style="--c:#34D399"><b><svg class="ic"><use href="#i-mapa"/></svg></b><span>Roteiro</span></button>
   <button id="btn-nova" class="dk mais" type="button" aria-label="Nova despesa"><b><svg class="ic"><use href="#i-plus"/></svg></b><span>Despesa</span></button>
-  <button class="dk" type="button" data-aba="tela-calc" style="--c:#34D399"><b><svg class="ic"><use href="#i-calc"/></svg></b><span>Calculadoras</span></button>
-  <button class="dk" type="button" data-aba="tela-config" style="--c:#94A3B8"><b><svg class="ic"><use href="#i-ajustes"/></svg></b><span>Ajustes</span></button>
+  <button class="dk" type="button" data-aba="tela-todos" style="--c:#38BDF8"><b><svg class="ic"><use href="#i-lista"/></svg></b><span>Gastos</span></button>
+  <button class="dk" type="button" data-aba="tela-mais" style="--c:#94A3B8"><b><svg class="ic"><use href="#i-mais"/></svg></b><span>Mais</span></button>
 </nav>
 
 <div id="folha-moedas" class="modal" hidden>
@@ -689,8 +949,9 @@ input[type=date]{min-width:0;-webkit-appearance:none;appearance:none}
   </div>
 </div>
 
+<script src="importador.js"></script>
 <script>
-const VERSAO = '12';
+const VERSAO = '13';
 const CHAVE = 'bolsoViagem';
 const CATEGORIAS = ['Alimentação', 'Transporte', 'Hospedagem', 'Ingressos', 'Compras', 'Outros'];
 const ICONE = { 'Alimentação':'i-comida', 'Transporte':'i-carro', 'Hospedagem':'i-cama', 'Ingressos':'i-ingresso', 'Compras':'i-sacola', 'Outros':'i-outros' };
@@ -779,6 +1040,7 @@ function carregar() {
     return migrar({
       viagem: o.viagem || null,
       despesas: Array.isArray(o.despesas) ? o.despesas : [],
+      roteiro: o.roteiro,
       prePagos: Array.isArray(o.prePagos) ? o.prePagos : [],
       ultimaForma: FORMAS[o.ultimaForma] ? o.ultimaForma : 'cartao',
       moedas: o.moedas,
@@ -795,7 +1057,7 @@ function carregar() {
   }
 }
 function estadoVazio() {
-  return { viagem: null, despesas: [], prePagos: [], ultimaForma: 'cartao', moedas: moedasPadrao(),
+  return { viagem: null, roteiro: [], despesas: [], prePagos: [], ultimaForma: 'cartao', moedas: moedasPadrao(),
            cambio: null, cartao: { moeda: 'CAD', taxa: 2.5 }, taxasManuais: {}, exibicao: '' };
 }
 // Dados de versões antigas: orçamento único vira "dinheiro"; despesas sem forma viram "dinheiro"
@@ -805,7 +1067,20 @@ function migrar(e) {
     e.viagem.orcamentoCartao = 0;
   }
   e.despesas.forEach(d => { if (!FORMAS[d.forma]) d.forma = 'dinheiro'; });
-  e.prePagos.forEach(d => { if (!FORMAS[d.forma]) d.forma = 'cartao'; });
+  e.prePagos.forEach(d => {
+    if (!FORMAS[d.forma]) d.forma = 'cartao';
+    if (typeof d.pago !== 'boolean') d.pago = true;      // cadastros antigos eram todos pagos
+  });
+  // Roteiro (versão 13 em diante)
+  const nPos = x => (Number(x) > 0 ? Number(x) : 0);
+  e.roteiro = (Array.isArray(e.roteiro) ? e.roteiro : [])
+    .filter(p => p && p.titulo && /^\d{4}-\d{2}-\d{2}$/.test(p.data))
+    .map(p => ({
+      id: String(p.id || Math.random().toString(36).slice(2)), data: p.data, hora: /^\d{2}:\d{2}$/.test(p.hora) ? p.hora : '',
+      titulo: String(p.titulo), obs: String(p.obs || ''), endereco: String(p.endereco || ''), tipo: String(p.tipo || 'lugar'),
+      ingresso: nPos(p.ingresso), pessoas: nPos(p.pessoas) || 1, refeicao: nPos(p.refeicao), estacionamento: nPos(p.estacionamento),
+      pago: !!p.pago, gastos: p.gastos && typeof p.gastos === 'object' ? p.gastos : {}
+    }));
   // Moedas cadastradas
   if (!Array.isArray(e.moedas) || !e.moedas.length) e.moedas = moedasPadrao();
   e.moedas = e.moedas.filter(m => m && m.codigo && m.simbolo);
@@ -959,6 +1234,7 @@ function lerValor(id) {
   const t = val(id);
   return t === '' ? 0 : parseNum(t);
 }
+const somaPre = pago => estado.prePagos.filter(d => d.pago === pago).reduce((s, d) => s + d.valor, 0);
 function totalPre(k) {
   return estado.prePagos.filter(d => !k || d.forma === k).reduce((s, d) => s + d.valor, 0);
 }
@@ -1011,20 +1287,20 @@ function calcular() {
 }
 
 // ---------- Navegação ----------
-const ABAS = ['tela-hoje', 'tela-todos', 'tela-calc', 'tela-config'];
+const ABAS = ['tela-hoje', 'tela-roteiro', 'tela-mais', 'tela-todos', 'tela-calc', 'tela-config'];
 function mostrar(id) {
   document.querySelectorAll('.tela').forEach(t => t.classList.toggle('ativa', t.id === id));
   window.scrollTo(0, 0);
   const dock = $('dock');
   dock.hidden = !(estado.viagem && ABAS.includes(id));
-  dock.querySelectorAll('.dk[data-aba]').forEach(b => b.setAttribute('aria-current', b.dataset.aba === id ? 'page' : 'false'));
+  dock.querySelectorAll('.dk[data-aba]').forEach(b => b.setAttribute('aria-current', b.dataset.aba === (id === 'tela-calc' || id === 'tela-config' ? 'tela-mais' : id) ? 'page' : 'false'));
 }
 // Abas da barra: voltar sempre leva para "Hoje"
 function irParaAba(id) {
   const ativa = (document.querySelector('.tela.ativa') || {}).id;
   if (id === ativa) return;
   if (id === 'tela-hoje') { voltarHoje(); return; }
-  ({ 'tela-todos': renderTodos, 'tela-calc': renderCalc, 'tela-config': preencherConfig })[id]();
+  ({ 'tela-roteiro': renderRoteiro, 'tela-mais': () => {}, 'tela-todos': renderTodos, 'tela-calc': renderCalc, 'tela-config': preencherConfig })[id]();
   if (history.state && history.state.t) history.replaceState({ t: id }, '');
   else history.pushState({ t: id }, '');
   mostrar(id);
@@ -1045,7 +1321,7 @@ function voltarHoje() {
 window.addEventListener('popstate', () => {
   if (!estado.viagem) return;
   const t = history.state && history.state.t;
-  const telas = { 'tela-pre': renderPre, 'tela-todos': renderTodos, 'tela-calc': renderCalc, 'tela-config': preencherConfig };
+  const telas = { 'tela-roteiro': renderRoteiro, 'tela-mais': () => {}, 'tela-pre': renderPre, 'tela-todos': renderTodos, 'tela-calc': renderCalc, 'tela-config': preencherConfig };
   if (telas[t]) {
     telas[t]();
     mostrar(t);
@@ -1525,6 +1801,8 @@ function renderHoje() {
   $('h-periodo').textContent = textoPeriodo(v);
   renderExibicao();
   desenharDias(c);
+  renderProximo(c);
+  renderPrevisto(c);
 
   if (c.antes) {
     const faltam = diffDias(c.hoje, v.inicio);
@@ -1560,7 +1838,7 @@ function renderHoje() {
     });
     if (estado.prePagos.length) {
       const pre = document.createElement('div');
-      pre.textContent = `Pago antes da viagem: ${fmt(totalPre())}`;
+      pre.textContent = `Antes da viagem: ${fmt(totalPre())}${somaPre(false) ? ` (falta pagar ${fmt(somaPre(false))})` : ''}`;
       const custo = document.createElement('div');
       custo.style.fontWeight = '700';
       custo.textContent = `Custo total da viagem: ${fmt(totalPre() + c.totalGasto)}`;
@@ -1631,12 +1909,12 @@ function renderHoje() {
     const sub = document.createElement('div');
     sub.className = 'pre-sub';
     const n = estado.prePagos.length;
-    sub.textContent = `${n} ${n === 1 ? 'pagamento' : 'pagamentos'}, fora do orçamento. Custo total da viagem: ${fmt(totalPre() + c.totalGasto)}`;
+    sub.textContent = `${n} ${n === 1 ? 'pagamento' : 'pagamentos'}${somaPre(false) ? `, falta pagar ${fmt(somaPre(false))}` : ''}, fora do orçamento. Custo total da viagem: ${fmt(totalPre() + c.totalGasto)}`;
     preBox.append(tot, sub);
   } else {
     const sub = document.createElement('div');
     sub.className = 'pre-sub';
-    sub.textContent = 'Registre passagens, hotel e aluguel de carro já pagos. Eles não entram no orçamento da viagem.';
+    sub.textContent = 'Registre passagens, hotel e aluguel de carro, pagos ou não. Eles não entram no orçamento da viagem.';
     preBox.appendChild(sub);
   }
 
@@ -1796,11 +2074,13 @@ function montarCategorias() {
 }
 
 let editId = null;
+let paradaDaDespesa = null;   // de qual parada do roteiro veio este gasto
 
 function abrirDespesa(id, sugestao) {
   const v = estado.viagem;
   const d = id ? estado.despesas.find(x => x.id === id) : null;
   editId = d ? d.id : null;
+  paradaDaDespesa = (sugestao && sugestao.parada) || null;
   $('d-titulo').textContent = d ? 'Editar despesa' : 'Nova despesa';
   $('d-valor').value = d ? (d.valorOriginal != null ? d.valorOriginal : d.valor).toFixed(2).replace('.', ',') : '';
   $('d-desc').value = d ? (d.descricao || '') : '';
@@ -1818,6 +2098,7 @@ function abrirDespesa(id, sugestao) {
   if (sugestao) {
     $('d-valor').value = sugestao.valor.toFixed(2).replace('.', ',');
     $('d-desc').value = sugestao.descricao || '';
+    if (sugestao.data) campoData.value = sugestao.data;
     if (sugestao.categoria) { catSel = sugestao.categoria; montarCategorias(); }
   }
   $('d-apagar').style.display = d ? 'flex' : 'none';
@@ -1848,7 +2129,10 @@ function salvarDespesa() {
     const d = estado.despesas.find(x => x.id === editId);
     if (d) Object.assign(d, dados);
   } else {
-    estado.despesas.push({ id: novoId(), ...dados });
+    const id = novoId();
+    estado.despesas.push({ id, ...dados });
+    const p = paradaDaDespesa && estado.roteiro.find(x => x.id === paradaDaDespesa.id);
+    if (p) p.gastos[paradaDaDespesa.k] = id;
   }
   estado.ultimaForma = formaSel;
   salvar();
@@ -1923,23 +2207,51 @@ function itemDespesa(d) {
   });
 }
 
+// Carimbo: PAGO redondo com tinta gasta, NÃO PAGO tracejado
+function seloPago(n) {
+  const s = icone('i-carimbo');
+  s.setAttribute('class', 'selo-pago');
+  s.style.filter = `url(#tinta${n % 3})`;
+  s.style.rotate = [-14, 9, -6, 12, -10][n % 5] + 'deg';
+  return s;
+}
+// O mesmo pagamento tem sempre o mesmo carimbo
+const sorteio = id => [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const dataPre = d => (d.pago ? (d.data ? formatarData(d.data) : '') : d.vence ? `pagar até ${formatarData(d.vence)}` : '');
+
 function itemPre(d) {
   const t = tipoPre(d.tipo);
-  return criarItem({
-    icBox: iconeBox(t.ic, t.cor),
-    titulo: d.descricao || d.tipo,
-    sub: [[d.descricao ? d.tipo : '', d.data ? formatarData(d.data) : ''].filter(Boolean).join(', '),
-          d.moedaOriginal ? fmtEm(d.valorOriginal, d.moedaOriginal) : '', tagForma(d.forma)],
-    valor: fmt(d.valor),
-    rotulo: 'pagamento',
-    aoEditar: () => abrirPreForm(d.id),
-    aoApagar: () => {
-      if (!confirm('Apagar este pagamento?')) return;
-      estado.prePagos = estado.prePagos.filter(x => x.id !== d.id);
-      salvar();
-      renderPre();
-    }
-  });
+  const nome = d.descricao || d.tipo;
+  const item = el('div', 'pre-item');
+  const main = el('button', 'item-main');
+  main.type = 'button';
+  main.setAttribute('aria-label', `Editar pagamento: ${nome}, ${fmt(d.valor)}`);
+  const info = el('div');
+  const sub = el('div', 'item-s');
+  const txt = [d.descricao ? d.tipo : '', dataPre(d)].filter(Boolean).join(', ');
+  if (txt) sub.appendChild(el('span', '', txt));
+  if (d.moedaOriginal) sub.appendChild(el('span', '', fmtEm(d.valorOriginal, d.moedaOriginal)));
+  sub.appendChild(tagForma(d.forma));
+  info.append(el('div', 'item-t', nome), sub);
+  main.append(iconeBox(t.ic, t.cor), info);
+  main.onclick = () => abrirPreForm(d.id);
+
+  const lado = el('div', 'pre-lado');
+  const selo = el('button', 'selo-btn' + (preBateu === d.id ? ' bateu' : ''));
+  selo.type = 'button';
+  selo.setAttribute('aria-label', `${nome}: ${d.pago ? 'pago. Marcar como não pago' : 'não pago. Marcar como pago'}`);
+  selo.appendChild(d.pago ? seloPago(sorteio(d.id)) : el('span', 'selo-nao', 'NÃO PAGO'));
+  selo.onclick = () => {
+    d.pago = !d.pago;
+    if (d.pago && !d.data) d.data = hojeStr();
+    salvar();
+    preBateu = d.id;
+    renderPre();
+    preBateu = null;
+  };
+  lado.append(el('div', 'item-v', fmt(d.valor)), selo);
+  item.append(main, lado);
+  return item;
 }
 
 // ---------- Tela Todos os gastos ----------
@@ -2232,17 +2544,35 @@ function montarEscolha(boxId, opcoes, cls, selecionado, aoEscolher) {
   marcar(selecionado);
 }
 
-// ---------- Tela Pagos antes da viagem ----------
+// ---------- Tela Antes da viagem ----------
+let preFiltro = 'todos';
+let preBateu = null;     // carimbo que acabou de ser batido
+let prePago = true;      // situação no formulário
 function renderPre() {
   const v = estado.viagem;
-  dinheiro($('pre-total'), totalPre());
-  dinheiro($('pre-din'), totalPre('dinheiro'));
-  dinheiro($('pre-car'), totalPre('cartao'));
+  const pago = somaPre(true), falta = somaPre(false), total = pago + falta;
+  dinheiro($('pre-pago'), pago);
+  dinheiro($('pre-falta'), falta);
+  $('pre-barra').style.width = (total ? (pago / total) * 100 : 0) + '%';
+  $('pre-total').textContent = fmt(total);
   const c = calcular();
-  $('pre-custo').textContent = fmt(totalPre() + c.totalGasto);
+  $('pre-custo').textContent = fmt(total + c.totalGasto);
+  $('pre-nota').textContent = `Dinheiro: ${fmt(totalPre('dinheiro'))}. Cartão: ${fmt(totalPre('cartao'))}. Estes valores não entram no orçamento nem no teto do dia.`;
 
   const n = estado.prePagos.length;
-  $('pre-qtd').textContent = n ? `${n} ${n === 1 ? 'item' : 'itens'}` : '';
+  const np = estado.prePagos.filter(d => d.pago).length;
+  const fs = $('pre-filtros');
+  fs.textContent = '';
+  fs.style.display = n ? 'grid' : 'none';
+  $('pre-dica').style.display = n ? 'block' : 'none';
+  if (!n) preFiltro = 'todos';
+  [['todos', 'Todos', n], ['pago', 'Pago', np], ['nao', 'Não pago', n - np]].forEach(([k, nome, q]) => {
+    const b = el('button', '', `${nome} (${q})`);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(preFiltro === k));
+    b.onclick = () => { preFiltro = k; renderPre(); };
+    fs.appendChild(b);
+  });
   const lista = $('pre-lista');
   lista.textContent = '';
   if (!n) {
@@ -2252,11 +2582,14 @@ function renderPre() {
     lista.appendChild(vazio);
     return;
   }
-  estado.prePagos.slice().sort((a, b) => (b.data || '').localeCompare(a.data || ''))
-    .forEach(d => lista.appendChild(itemPre(d)));
+  const chave = d => d.vence || d.data || '';
+  const vis = estado.prePagos.filter(d => preFiltro === 'todos' || d.pago === (preFiltro === 'pago'));
+  if (!vis.length) lista.appendChild(el('p', 'vazio', preFiltro === 'pago' ? 'Nada pago ainda.' : 'Tudo pago!'));
+  vis.sort((a, b) => chave(b).localeCompare(chave(a))).forEach(d => lista.appendChild(itemPre(d)));
 }
 
 function abrirPre() {
+  preFiltro = 'todos';
   renderPre();
   irPara('tela-pre');
 }
@@ -2266,13 +2599,40 @@ let preTipo = TIPOS_PRE[0].k;
 
 let preEditId = null;
 
+// PAGO usa a data do pagamento; NÃO PAGO usa "Pagar até" (opcional). Cada uma guarda a sua data.
+let preDatas = { data: '', vence: '' };
+function montarSituacao() {
+  const box = $('p-situacao');
+  box.textContent = '';
+  [[true, '#4ADE80'], [false, '#FB7185']].forEach(([k, cor]) => {
+    const b = el('button');
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', k ? 'Pago' : 'Não pago');
+    b.setAttribute('aria-checked', String(prePago === k));
+    b.style.setProperty('--c', cor);
+    b.appendChild(k ? seloPago(0) : el('span', 'selo-nao', 'NÃO PAGO'));
+    b.onclick = () => {
+      if (prePago === k) return;
+      preDatas[prePago ? 'data' : 'vence'] = $('p-data').value;
+      prePago = k;
+      montarSituacao();
+    };
+    box.appendChild(b);
+  });
+  $('p-data-rot').textContent = prePago ? 'Data do pagamento' : 'Pagar até (opcional)';
+  $('p-data').value = prePago ? preDatas.data || hojeStr() : preDatas.vence;
+}
+
 function abrirPreForm(id) {
   const d = id ? estado.prePagos.find(x => x.id === id) : null;
   preEditId = d ? d.id : null;
   $('p-titulo').textContent = d ? 'Editar pagamento' : 'Novo pagamento';
   $('p-valor').value = d ? (d.valorOriginal != null ? d.valorOriginal : d.valor).toFixed(2).replace('.', ',') : '';
   $('p-desc').value = d ? (d.descricao || '') : '';
-  $('p-data').value = d && d.data ? d.data : hojeStr();
+  prePago = d ? d.pago : preFiltro !== 'nao';
+  preDatas = { data: (d && d.data) || '', vence: (d && d.vence) || '' };
+  montarSituacao();
   $('p-erro').textContent = '';
   montarMoedaForm('p', d && d.moedaOriginal ? d.moedaOriginal : estado.viagem.moedaCodigo, d && d.taxa);
   preForma = d && FORMAS[d.forma] ? d.forma : 'cartao';
@@ -2290,13 +2650,14 @@ function salvarPre() {
   const data = $('p-data').value;
   let erro = '';
   if (lido.erro) erro = lido.erro;
-  else if (!data) erro = 'Informe a data do pagamento.';
+  else if (prePago && !data) erro = 'Informe a data do pagamento.';
   if (erro) {
     $('p-erro').textContent = erro;
     return;
   }
   const dados = { valor: lido.valor, moedaOriginal: lido.moedaOriginal, valorOriginal: lido.valorOriginal, taxa: lido.taxa,
-                  tipo: preTipo, forma: preForma, descricao: val('p-desc'), data };
+                  tipo: preTipo, forma: preForma, descricao: val('p-desc'), pago: prePago,
+                  data: prePago ? data : preDatas.data, vence: prePago ? preDatas.vence : data };
   if (preEditId) {
     const d = estado.prePagos.find(x => x.id === preEditId);
     if (d) Object.assign(d, dados);
@@ -2307,8 +2668,10 @@ function salvarPre() {
   voltarHoje();   // volta para a lista de pagamentos
 }
 
-function apagarPre() {
-  if (!preEditId || !confirm('Apagar este pagamento?')) return;
+async function apagarPre() {
+  if (!preEditId) return;
+  const ok = await perguntar({ titulo: 'Apagar este pagamento?', texto: 'Ele sai da lista e do custo total da viagem.', sim: 'Apagar', nao: 'Cancelar', perigo: true });
+  if (!ok) return;
   estado.prePagos = estado.prePagos.filter(x => x.id !== preEditId);
   salvar();
   voltarHoje();
@@ -2401,6 +2764,7 @@ async function restaurarBackup(arquivo) {
     estado = migrar({
       viagem: d.viagem,
       despesas: d.despesas,
+      roteiro: d.roteiro,
       prePagos: Array.isArray(d.prePagos) ? d.prePagos : [],
       ultimaForma: FORMAS[d.ultimaForma] ? d.ultimaForma : 'cartao',
       moedas: d.moedas,
@@ -2422,7 +2786,7 @@ async function restaurarBackup(arquivo) {
 async function apagarTudo() {
   const ok = await perguntar({
     titulo: 'Apagar toda a viagem?',
-    texto: 'Toda a sua viagem será apagada: configuração, orçamento, despesas e pagamentos pré-viagem. Isso não pode ser desfeito. Você tem certeza de continuar?',
+    texto: 'Toda a sua viagem será apagada: configuração, orçamento, roteiro, despesas e pagamentos pré-viagem. Isso não pode ser desfeito. Você tem certeza de continuar?',
     sim: 'Sim', nao: 'Não', perigo: true
   });
   if (!ok) return;
@@ -2431,6 +2795,611 @@ async function apagarTudo() {
   estado = estadoVazio();
   history.replaceState(null, '');
   abrirConfig();
+}
+
+// ---------- Roteiro ----------
+const PARTES = [
+  { k: 'ingresso', nome: 'Ingressos', um: 'Ingresso', cat: 'Ingressos', cor: '#F472B6' },
+  { k: 'refeicao', nome: 'Refeições', um: 'Refeição', cat: 'Alimentação', cor: '#FB923C' },
+  { k: 'estacionamento', nome: 'Estacionam.', um: 'Estacionamento', cat: 'Transporte', cor: '#38BDF8' }
+];
+const TIPOS_PARADA = {
+  aviao: ['i-aviao', '#FFB547'], cama: ['i-cama', '#A78BFA'], refeicao: ['i-comida', '#FB923C'], estacionamento: ['i-vaga', '#38BDF8'],
+  carro: ['i-carro', '#38BDF8'], ingresso: ['i-ingresso', '#F472B6'], lugar: ['i-pin', '#34D399']
+};
+let rotDia = null;
+let rotTudo = false;
+
+function el(tag, cls, texto) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (texto != null) e.textContent = texto;
+  return e;
+}
+const ordemParada = (a, b) => a.data.localeCompare(b.data) || (a.hora || '99').localeCompare(b.hora || '99');
+const paradasDoDia = d => estado.roteiro.filter(p => p.data === d).sort(ordemParada);
+const valorParte = (p, k) => (k === 'ingresso' ? r2(p.ingresso * p.pessoas) : p[k]);
+const gastoDaParte = (p, k) => estado.despesas.find(d => p.gastos[k] && d.id === p.gastos[k]);
+// O que ainda falta pagar: tira ingresso já comprado e o que já foi lançado nos gastos
+const faltaParte = (p, k) => ((k === 'ingresso' && p.pago) || gastoDaParte(p, k) ? 0 : valorParte(p, k));
+const faltaParada = p => PARTES.reduce((s, x) => s + faltaParte(p, x.k), 0);
+const somaFalta = (lista, k) => lista.reduce((s, p) => s + (k ? faltaParte(p, k) : faltaParada(p)), 0);
+const nomeDia = d => `${DIAS_SEMANA[paraDate(d).getDay()]}, ${diaMes(d)}`;
+
+function diasDoRoteiro() {
+  const v = estado.viagem;
+  const dias = new Set(estado.roteiro.map(p => p.data));
+  const n = Math.min(diffDias(v.inicio, v.fim), 366);
+  for (let i = 0; i <= n; i++) {
+    const x = paraDate(v.inicio);
+    x.setDate(x.getDate() + i);
+    dias.add(`${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`);
+  }
+  return [...dias].sort();
+}
+function linkMaps(p) {
+  const q = p.endereco || [p.titulo, estado.viagem.destino].filter(Boolean).join(', ');
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+
+function renderRoteiro() {
+  const v = estado.viagem;
+  const dias = diasDoRoteiro();
+  if (!dias.includes(rotDia)) {
+    const hoje = hojeStr();
+    rotDia = dias.includes(hoje) ? hoje : dias[0];
+  }
+  $('rot-periodo').textContent = `${v.nome}, ${textoPeriodo(v)}`;
+  $('rot-aba-dia').setAttribute('aria-selected', String(!rotTudo));
+  $('rot-aba-tudo').setAttribute('aria-selected', String(rotTudo));
+  $('rot-visao-dia').style.display = rotTudo ? 'none' : 'block';
+  $('rot-visao-tudo').style.display = rotTudo ? 'block' : 'none';
+  if (rotTudo) renderRoteiroTudo(dias);
+  else renderRoteiroDia(dias);
+}
+
+function renderRoteiroDia(dias) {
+  const box = $('rot-dias');
+  box.textContent = '';
+  dias.forEach(d => {
+    const n = estado.roteiro.filter(p => p.data === d).length;
+    const b = el('button', 'rot-dia' + (n ? '' : ' vago'));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(d === rotDia));
+    b.setAttribute('aria-label', `${nomeDia(d)}, ${n} ${n === 1 ? 'parada' : 'paradas'}`);
+    b.append(el('span', '', DIAS_SEMANA[paraDate(d).getDay()]), el('b', '', String(+d.slice(8))));
+    b.onclick = () => { rotDia = d; renderRoteiro(); };
+    box.appendChild(b);
+    if (d === rotDia) requestAnimationFrame(() => { box.scrollLeft = b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2; });
+  });
+
+  const lista = paradasDoDia(rotDia);
+  $('rot-data').textContent = nomeDia(rotDia) + (rotDia === hojeStr() ? ' (hoje)' : '');
+  $('rot-qtd').textContent = lista.length ? `${lista.length} ${lista.length === 1 ? 'parada' : 'paradas'}` : '';
+  dinheiro($('rot-total'), somaFalta(lista));
+  const tipos = $('rot-tipos');
+  tipos.textContent = '';
+  PARTES.forEach(x => {
+    const c = el('div');
+    c.style.setProperty('--c', x.cor);
+    c.append(el('span', '', x.nome), el('strong', '', fmt(somaFalta(lista, x.k))));
+    tipos.appendChild(c);
+  });
+
+  const box2 = $('rot-lista');
+  box2.textContent = '';
+  if (!lista.length) {
+    box2.appendChild(el('p', 'vazio', estado.roteiro.length
+      ? 'Nenhuma parada neste dia.'
+      : 'Seu roteiro está vazio. Adicione a primeira parada ou importe um roteiro pronto aqui embaixo.'));
+    box2.style.marginBottom = '16px';
+  }
+  lista.forEach(p => box2.appendChild(itemParada(p)));
+}
+
+function itemParada(p) {
+  const linha = el('div', 'parada');
+  const ic = el('div', 'parada-ic');
+  const t = TIPOS_PARADA[p.tipo] || TIPOS_PARADA.lugar;
+  ic.appendChild(iconeBox(t[0], t[1]));
+  const corpo = el('div', 'parada-corpo');
+  const main = el('button', 'parada-main');
+  main.type = 'button';
+  main.setAttribute('aria-label', `Editar ${p.titulo}`);
+  main.appendChild(el('div', 'parada-t', p.titulo));
+  if (p.obs) main.appendChild(el('div', 'parada-s', p.obs));
+  main.onclick = () => abrirParada(p.id);
+  corpo.appendChild(main);
+
+  PARTES.forEach(x => {
+    const v = valorParte(p, x.k);
+    const pago = x.k === 'ingresso' && p.pago;
+    if (!v && !pago) return;
+    const l = el('div', 'preco-linha');
+    const esq = el('span', '', x.um + (x.k === 'ingresso' && p.pessoas > 1 && v ? ` (${p.pessoas} × ${fmt(p.ingresso)})` : ''));
+    const dir = el('span');
+    const g = gastoDaParte(p, x.k);
+    if (v && !g) dir.appendChild(el('strong', '', fmt(v)));
+    if (pago) dir.appendChild(el('span', 'ok', v ? ' pago' : 'Já comprado'));
+    else if (g) dir.appendChild(el('span', 'ok', `Gasto: ${fmt(g.valor)}`));
+    else {
+      const b = el('button', '', 'Lançar');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Lançar ${x.um.toLowerCase()} de ${p.titulo} como gasto`);
+      b.onclick = () => lancarParte(p, x);
+      dir.appendChild(b);
+    }
+    l.append(esq, dir);
+    corpo.appendChild(l);
+  });
+  linha.append(el('div', 'parada-h', p.hora || ''), ic, corpo);
+  return linha;
+}
+
+function lancarParte(p, x) {
+  const v = estado.viagem;
+  if (p.data < v.inicio || p.data > v.fim) {
+    alert('Este dia está fora das datas da viagem. Ajuste as datas da viagem ou o dia da parada.');
+    return;
+  }
+  abrirDespesa(null, {
+    valor: valorParte(p, x.k), categoria: x.cat, data: p.data, parada: { id: p.id, k: x.k },
+    descricao: semRepetir(x, p.titulo)
+  });
+}
+function semRepetir(x, titulo) {
+  return p2(titulo).includes(p2(x.um).slice(0, 7)) || (x.k === 'refeicao' && /almo|jantar|caf|lanche/i.test(titulo)) || x.k === 'ingresso' ? titulo : `${x.um}, ${titulo}`;
+}
+const p2 = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function renderRoteiroTudo(dias) {
+  const total = somaFalta(estado.roteiro);
+  dinheiro($('rot-geral'), total);
+  const box = $('rot-geral-tipos');
+  box.textContent = '';
+  PARTES.slice().sort((a, b) => somaFalta(estado.roteiro, b.k) - somaFalta(estado.roteiro, a.k)).forEach(x => {
+    const s = somaFalta(estado.roteiro, x.k);
+    const c = el('div');
+    c.style.marginTop = '14px';
+    c.style.setProperty('--c', x.cor);
+    const topo = el('div', 'forma-topo');
+    topo.append(el('span', '', x.k === 'estacionamento' ? x.um : x.nome), el('strong', '', fmt(s)));
+    const mini = el('div', 'mini');
+    const b = el('b');
+    b.style.width = (total ? (s / total) * 100 : 0) + '%';
+    mini.appendChild(b);
+    c.append(topo, mini);
+    box.appendChild(c);
+  });
+  const lista = $('rot-por-dia');
+  lista.textContent = '';
+  dias.forEach(d => {
+    const ps = paradasDoDia(d);
+    // O nome do dia é a atração principal: ingresso primeiro, depois lugar
+    const principal = ps.find(p => p.ingresso || p.pago) || ps.find(p => p.tipo === 'ingresso') || ps.find(p => p.tipo === 'lugar') || ps[0];
+    const l = el('button', 'rot-resumo-linha');
+    l.type = 'button';
+    l.append(el('span', '', `${DIAS_SEMANA[paraDate(d).getDay()]} ${+d.slice(8)}`), el('b', '', principal ? principal.titulo : 'Livre'), el('strong', '', ps.length ? fmt(somaFalta(ps)) : ''));
+    l.onclick = () => { rotDia = d; rotTudo = false; renderRoteiro(); window.scrollTo(0, 0); };
+    lista.appendChild(l);
+  });
+}
+
+// ---------- Roteiro na tela Hoje ----------
+function renderProximo(c) {
+  const box = $('proximo');
+  box.textContent = '';
+  box.style.display = 'none';
+  const agora = new Date();
+  const hm = `${pad(agora.getHours())}:${pad(agora.getMinutes())}`;
+  const p = c.encerrada ? null : estado.roteiro.slice().sort(ordemParada)
+    .find(x => x.data > c.hoje || (x.data === c.hoje && x.hora && x.hora >= hm));
+  if (!p) return;
+  let quando = nomeDia(p.data);
+  if (p.data === c.hoje) {
+    const min = (+p.hora.slice(0, 2) - agora.getHours()) * 60 + (+p.hora.slice(3) - agora.getMinutes());
+    quando = min < 1 ? 'agora' : min < 60 ? `em ${min} min` : `em ${Math.floor(min / 60)}h${min % 60 ? pad(min % 60) : ''}`;
+  }
+  const topo = el('div', 'proximo-topo');
+  topo.append(el('span', '', 'Próximo no roteiro'), el('span', '', quando));
+  box.append(topo, el('h2', '', [p.hora, p.titulo].filter(Boolean).join(' ')));
+  const falta = faltaParada(p);
+  const det = [p.obs, falta ? `Previsto: ${fmt(falta)}` : ''].filter(Boolean).join('. ');
+  if (det) box.appendChild(el('p', '', det));
+  const bs = el('div', 'proximo-botoes');
+  const a = el('a', '', 'Abrir no Maps');
+  a.href = linkMaps(p);
+  a.target = '_blank';
+  a.rel = 'noopener';
+  const b = el('button', '', 'Ver o dia');
+  b.type = 'button';
+  b.onclick = () => { rotDia = p.data; rotTudo = false; irParaAba('tela-roteiro'); };
+  bs.append(a, b);
+  box.appendChild(bs);
+  box.style.display = 'block';
+}
+function renderPrevisto(c) {
+  const hoje = paradasDoDia(c.hoje);
+  const falta = somaFalta(hoje);
+  const mostra = !c.antes && !c.encerrada && hoje.length > 0;
+  $('previsto').style.display = mostra ? 'grid' : 'none';
+  if (mostra) {
+    dinheiro($('pv-falta'), falta);
+    const s = $('pv-sobra');
+    dinheiro(s, c.restanteHoje - falta);
+    s.classList.toggle('neg', c.restanteHoje - falta < 0);
+  }
+  // Previsto x real (tudo que já foi lançado a partir do roteiro)
+  const box = $('pr-lista');
+  box.textContent = '';
+  let n = 0;
+  estado.roteiro.slice().sort(ordemParada).reverse().forEach(p => PARTES.forEach(x => {
+    const g = gastoDaParte(p, x.k);
+    if (!g || n >= 8) return;
+    n++;
+    const l = el('div', 'pr-linha');
+    l.append(el('b', '', semRepetir(x, p.titulo)), el('span', '', fmt(valorParte(p, x.k))), el('strong', '', fmt(g.valor)));
+    box.appendChild(l);
+  }));
+  $('bloco-pr').style.display = n ? 'block' : 'none';
+}
+
+// ---------- Tela da parada ----------
+let paradaId = null;
+const campoNum = n => (n ? String(n).replace('.', ',') : '');
+function lerParada() {
+  return { ingresso: lerValor('ri-ing'), pessoas: val('ri-pes') === '' ? 1 : parseInt(val('ri-pes'), 10), refeicao: lerValor('ri-ref'), estacionamento: lerValor('ri-est'), pago: $('ri-pago').checked };
+}
+function totalParada() {
+  const p = lerParada();
+  const t = (p.pago ? 0 : p.ingresso * p.pessoas) + p.refeicao + p.estacionamento;
+  $('ri-total').textContent = isNaN(t) ? '' : `${estado.viagem.moeda} ${num2(t)}`;
+}
+function abrirParada(id) {
+  const p = id ? estado.roteiro.find(x => x.id === id) : null;
+  paradaId = p ? p.id : null;
+  const ult = estado.roteiro.filter(x => x.ingresso && x.pessoas > 1).pop();
+  $('ri-titulo-tela').textContent = p ? 'Editar parada' : 'Nova parada';
+  $('ri-titulo').value = p ? p.titulo : '';
+  $('ri-data').value = p ? p.data : rotDia;
+  $('ri-hora').value = p ? p.hora : '';
+  $('ri-end').value = p ? p.endereco : '';
+  $('ri-obs').value = p ? p.obs : '';
+  $('ri-ing').value = campoNum(p && p.ingresso);
+  $('ri-pes').value = String(p ? p.pessoas : ult ? ult.pessoas : 1);
+  $('ri-ref').value = campoNum(p && p.refeicao);
+  $('ri-est').value = campoNum(p && p.estacionamento);
+  $('ri-pago').checked = !!(p && p.pago);
+  $('ri-moeda').textContent = estado.viagem.moeda;
+  $('ri-erro').textContent = '';
+  $('ri-apagar').style.display = p ? 'flex' : 'none';
+  totalParada();
+  irPara('tela-rot-item');
+}
+function salvarParada() {
+  const n = lerParada();
+  const titulo = val('ri-titulo');
+  const data = $('ri-data').value;
+  let erro = '';
+  if (!titulo) erro = 'Informe o nome da parada.';
+  else if (!data) erro = 'Informe o dia.';
+  else if ([n.ingresso, n.refeicao, n.estacionamento].some(x => isNaN(x) || x < 0)) erro = 'Informe valores válidos.';
+  else if (!(n.pessoas >= 1 && n.pessoas <= 99)) erro = 'Informe quantas pessoas (1 a 99).';
+  if (erro) { $('ri-erro').textContent = erro; return; }
+  const dados = { titulo, data, hora: $('ri-hora').value, endereco: val('ri-end'), obs: val('ri-obs'), ...n };
+  dados.tipo = Importador.tipoDaParada(dados);
+  const p = paradaId && estado.roteiro.find(x => x.id === paradaId);
+  if (p) Object.assign(p, dados);
+  else estado.roteiro.push({ id: novoId(), gastos: {}, ...dados });
+  rotDia = data;
+  rotTudo = false;
+  salvar();
+  voltarHoje();   // volta para o roteiro
+}
+async function apagarParada() {
+  if (!paradaId) return;
+  const ok = await perguntar({ titulo: 'Apagar esta parada?', texto: 'Ela sai do roteiro. Gastos já lançados continuam nos gastos.', sim: 'Apagar', nao: 'Cancelar', perigo: true });
+  if (!ok) return;
+  estado.roteiro = estado.roteiro.filter(x => x.id !== paradaId);
+  salvar();
+  voltarHoje();
+}
+
+// ---------- Importar roteiro (planilha, PDF ou foto), tudo no próprio celular ----------
+const VENDOR = new URL('vendor/', location.href).href;
+let impItens = [];
+let impModo = 'juntar';
+let ocrRoteiro = null;
+
+function statusImp(texto, tipo) {
+  const e = $('imp-status');
+  e.textContent = texto;
+  e.className = 'scan-status' + (tipo ? ' ' + tipo : '');
+}
+function carregarLib(nome, src) {
+  if (window[nome]) return Promise.resolve(window[nome]);
+  return new Promise((ok, falha) => {
+    const s = document.createElement('script');
+    s.src = VENDOR + src;
+    s.onload = () => (window[nome] ? ok(window[nome]) : falha(new Error('leitor')));
+    s.onerror = () => { s.remove(); falha(new Error('leitor')); };
+    document.head.appendChild(s);
+  });
+}
+
+async function lerPlanilhaArquivo(arq) {
+  statusImp('Abrindo a planilha…');
+  const X = await carregarLib('XLSX', 'xlsx/xlsx.core.min.js');
+  // CSV: lê como texto, para não trocar dia por mês
+  const csv = /\.csv$/i.test(arq.name) || arq.type === 'text/csv';
+  let wb;
+  if (csv) {
+    const buf = await arq.arrayBuffer();
+    let t;
+    try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) { t = new TextDecoder('windows-1252').decode(buf); }
+    wb = X.read(t, { type: 'string', raw: true });
+  } else {
+    wb = X.read(await arq.arrayBuffer(), { type: 'array' });
+  }
+  const abas = wb.SheetNames.filter((n, i) => !(wb.Workbook && wb.Workbook.Sheets && wb.Workbook.Sheets[i] && wb.Workbook.Sheets[i].Hidden)).map(nome => {
+    const ws = wb.Sheets[nome];
+    const linhas = [];
+    if (ws && ws['!ref']) {
+      const r = X.utils.decode_range(ws['!ref']);
+      const ateL = Math.min(r.e.r, r.s.r + 2000), ateC = Math.min(r.e.c, r.s.c + 60);
+      for (let l = r.s.r; l <= ateL; l++) {
+        const linha = [];
+        for (let c = r.s.c; c <= ateC; c++) {
+          const x = ws[X.utils.encode_cell({ r: l, c })];
+          linha.push(x && x.v != null && x.t !== 'e' ? { v: x.v, w: String(x.w != null ? x.w : x.v) } : null);
+        }
+        linhas.push(linha);
+      }
+    }
+    return { nome, linhas };
+  });
+  return Importador.dePlanilha(abas, estado.viagem);
+}
+
+async function obterOcrRoteiro() {
+  if (ocrRoteiro) return ocrRoteiro;
+  await carregarScript(OCR_BASE + 'tesseract.min.js');
+  ocrRoteiro = await Tesseract.createWorker('por', 1, {
+    workerPath: OCR_BASE + 'worker.min.js', corePath: OCR_BASE + 'core', langPath: OCR_BASE + 'lang', workerBlobURL: false,
+    logger: m => { if (m.status === 'recognizing text') ocrProgresso(m.progress); }
+  });
+  return ocrRoteiro;
+}
+// Lê uma imagem e devolve as palavras com posição, já desentortando a foto
+async function palavrasDaImagem(imagem, rotulo) {
+  if (!ocrRoteiro) statusImp('Preparando o leitor de texto. Na primeira vez demora um pouco…');
+  const w = await obterOcrRoteiro();
+  ocrProgresso = pr => statusImp(`${rotulo} ${Math.round(pr * 100)}%`);
+  const { data } = await w.recognize(imagem, {}, { text: true, blocks: true });
+  const linhas = (data.blocks || []).flatMap(b => (b.paragraphs || []).flatMap(p => p.lines || []));
+  const angs = linhas.filter(l => l.words.length > 2 && l.baseline && l.baseline.x1 - l.baseline.x0 > 100)
+    .map(l => Math.atan2(l.baseline.y1 - l.baseline.y0, l.baseline.x1 - l.baseline.x0)).sort((a, b) => a - b);
+  const ang = angs.length ? angs[Math.floor(angs.length / 2)] : 0;
+  return linhas.flatMap(l => {
+    const alt = l.words.map(x => x.bbox.y1 - x.bbox.y0).sort((a, b) => a - b);
+    const h = alt[Math.floor(alt.length * 0.7)] || 20;
+    return l.words.filter(x => (x.confidence > 25 || /[$\d]/.test(x.text)) && !/^[|_\[\]{}~]+$/.test(x.text)).map(x => {
+      const cx = (x.bbox.x0 + x.bbox.x1) / 2;
+      const base = l.baseline && l.baseline.x1 > l.baseline.x0
+        ? l.baseline.y0 + (l.baseline.y1 - l.baseline.y0) * (cx - l.baseline.x0) / (l.baseline.x1 - l.baseline.x0) : x.bbox.y1;
+      return { x0: x.bbox.x0, x1: x.bbox.x1, y: base * Math.cos(ang) - cx * Math.sin(ang), h, t: x.text };
+    });
+  });
+}
+
+async function lerPdfArquivo(arq) {
+  statusImp('Abrindo o PDF…');
+  const P = await carregarLib('pdfjsLib', 'pdfjs/pdf.min.js');
+  P.GlobalWorkerOptions.workerSrc = VENDOR + 'pdfjs/pdf.worker.min.js';
+  // isEvalSupported: false impede que um PDF malicioso rode código
+  const doc = await P.getDocument({ data: await arq.arrayBuffer(), isEvalSupported: false }).promise;
+  const total = Math.min(doc.numPages, 40);
+  const paginas = [];
+  let letras = 0;
+  for (let n = 1; n <= total; n++) {
+    statusImp(`Lendo o PDF, página ${n} de ${total}…`);
+    const pg = await doc.getPage(n);
+    const vp = pg.getViewport({ scale: 1 });
+    const tc = await pg.getTextContent();
+    paginas.push(tc.items.filter(i => i.str && i.str.trim()).map(i => {
+      const [x, y] = vp.convertToViewportPoint(i.transform[4], i.transform[5]);
+      letras += i.str.trim().length;
+      return { x0: x, x1: x + i.width, y, h: i.height || Math.abs(i.transform[3]) || 10, t: i.str };
+    }));
+  }
+  if (letras < 40) {                                     // PDF escaneado: só imagem
+    paginas.length = 0;
+    for (let n = 1; n <= Math.min(total, 10); n++) {
+      const pg = await doc.getPage(n);
+      const b = pg.getViewport({ scale: 1 });
+      const vp = pg.getViewport({ scale: 2200 / Math.max(b.width, b.height) });
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(vp.width);
+      cv.height = Math.round(vp.height);
+      await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      paginas.push(await palavrasDaImagem(cv, `Lendo a página ${n}…`));
+    }
+  }
+  doc.destroy();
+  return Importador.dePaginas(paginas, estado.viagem);
+}
+
+async function importarRoteiro(arquivos) {
+  const arqs = [...(arquivos || [])];
+  if (!arqs.length) return;
+  const bs = [$('imp-btn-arq'), $('imp-btn-foto')];
+  bs.forEach(b => { b.disabled = true; });
+  const a = arqs[0];
+  const foto = /^image\//.test(a.type) || /\.(jpe?g|png|webp|heic)$/i.test(a.name);
+  const pdf = a.type === 'application/pdf' || /\.pdf$/i.test(a.name);
+  try {
+    let itens;
+    if (foto) {
+      const paginas = [];
+      for (let i = 0; i < arqs.length; i++) {
+        const img = await prepararImagem(arqs[i]);
+        paginas.push(await palavrasDaImagem(img, arqs.length > 1 ? `Lendo a foto ${i + 1} de ${arqs.length}…` : 'Lendo a foto…'));
+      }
+      itens = Importador.dePaginas(paginas, estado.viagem);
+    } else if (pdf) itens = await lerPdfArquivo(a);
+    else itens = await lerPlanilhaArquivo(a);
+    if (!itens.length) {
+      statusImp(foto
+        ? 'Não encontrei paradas na foto. Tente de novo com boa luz e a folha reta. Letra de mão costuma falhar: prefira texto impresso, PDF ou planilha.'
+        : 'Não encontrei paradas nesse arquivo. Ele precisa ter os dias (14/03 ou Dia 2) e os horários. Você também pode usar o modelo de planilha.', 'erro');
+      return;
+    }
+    statusImp('');
+    abrirConferencia(itens, foto);
+  } catch (e) {
+    const m = String((e && (e.name + ' ' + e.message)) || e);
+    statusImp(/Password/i.test(m) ? 'Esse arquivo tem senha. Salve uma cópia sem senha e tente de novo.'
+      : /leitor|carregar|network|fetch|import/i.test(m) ? 'Não consegui carregar o leitor. Na primeira vez ele precisa de internet.'
+      : 'Não consegui abrir esse arquivo. Use PDF, XLS, XLSX, CSV ou uma foto.', 'erro');
+  } finally {
+    bs.forEach(b => { b.disabled = false; });
+    $('imp-arq').value = '';
+    $('imp-foto').value = '';
+  }
+}
+
+const jaExiste = p => estado.roteiro.some(x => x.data === p.data && x.hora === p.hora && p2(x.titulo) === p2(p.titulo));
+function abrirConferencia(itens, foto) {
+  impItens = itens.slice(0, 400).map(p => ({ ...p, usar: true, dup: jaExiste(p) }));
+  impItens.sort((a, b) => (a.data || '0').localeCompare(b.data || '0') || (a.hora || '99').localeCompare(b.hora || '99'));
+  impModo = 'juntar';
+  impItens.forEach(p => { if (p.dup) p.usar = false; });
+  const semDia = impItens.filter(p => !p.data).length;
+  const dups = impItens.filter(p => p.dup).length;
+  $('imp-resumo').textContent = [
+    `Encontrei ${impItens.length} ${impItens.length === 1 ? 'parada' : 'paradas'}. Valores em ${estado.viagem.moeda}.`,
+    semDia ? `${semDia} sem dia: escolha o dia.` : '',
+    dups ? `${dups} já ${dups === 1 ? 'estava' : 'estavam'} no roteiro e ${dups === 1 ? 'ficou desmarcada' : 'ficaram desmarcadas'}.` : '',
+    foto ? 'Foto pode ter erro de leitura: confira horas e valores.' : 'Desmarque o que não quiser.'
+  ].filter(Boolean).join(' ');
+  $('imp-modo-box').style.display = estado.roteiro.length ? 'block' : 'none';
+  $('imp-erro').textContent = '';
+  marcarModoImp();
+  desenharConferencia();
+  irPara('tela-importar');
+}
+function marcarModoImp() {
+  [['imp-juntar', 'juntar'], ['imp-trocar', 'trocar']].forEach(([id, m]) => {
+    $(id).setAttribute('aria-selected', String(impModo === m));
+    $(id).setAttribute('aria-checked', String(impModo === m));
+  });
+}
+function mudarModoImp(m) {
+  impModo = m;
+  impItens.forEach(p => { if (p.dup) p.usar = m === 'trocar'; });
+  marcarModoImp();
+  desenharConferencia();
+}
+function contarImp() {
+  const n = impItens.filter(p => p.usar).length;
+  $('imp-salvar').textContent = n ? `Importar ${n} ${n === 1 ? 'parada' : 'paradas'}` : 'Nada selecionado';
+  $('imp-salvar').disabled = !n;
+}
+function desenharConferencia() {
+  const box = $('imp-lista');
+  box.textContent = '';
+  const dias = [...new Set([...diasDoRoteiro(), ...impItens.map(p => p.data).filter(Boolean)])].sort();
+  impItens.forEach(p => {
+    const l = el('div', 'rev' + (p.usar ? '' : ' fora'));
+    const topo = el('div', 'rev-topo');
+    const ck = el('input');
+    ck.type = 'checkbox';
+    ck.checked = p.usar;
+    ck.setAttribute('aria-label', `Importar ${p.titulo}`);
+    ck.onchange = () => { p.usar = ck.checked; l.classList.toggle('fora', !p.usar); contarImp(); };
+    const tit = el('input');
+    tit.type = 'text';
+    tit.value = p.titulo;
+    tit.maxLength = 120;
+    tit.setAttribute('aria-label', 'Nome da parada');
+    tit.oninput = () => { p.titulo = tit.value.trim(); };
+    topo.append(ck, tit);
+    const campos = el('div', 'rev-campos');
+    const sel = el('select');
+    sel.setAttribute('aria-label', 'Dia');
+    if (!p.data) sel.appendChild(opcao('', 'Escolha o dia'));
+    dias.forEach(d => sel.appendChild(opcao(d, nomeDia(d))));
+    sel.value = p.data || '';
+    sel.classList.toggle('falta', !p.data);
+    sel.onchange = () => { p.data = sel.value || null; sel.classList.toggle('falta', !p.data); };
+    const hr = el('input');
+    hr.type = 'time';
+    hr.value = p.hora;
+    hr.setAttribute('aria-label', 'Hora');
+    hr.onchange = () => { p.hora = hr.value; };
+    campos.append(sel, hr);
+    l.append(topo, campos);
+    const v = estado.viagem;
+    const precos = PARTES.filter(x => p[x.k]).map(x => `${x.um} ${x.k === 'ingresso' && p.pessoas > 1 ? p.pessoas + ' × ' : ''}${v.moeda} ${num2(p[x.k])}`);
+    if (p.pago) precos.push('ingresso já comprado');
+    if (precos.length || p.obs || (p.data && (p.data < v.inicio || p.data > v.fim))) {
+      const info = el('div', 'rev-info');
+      if (precos.length) info.appendChild(el('b', '', precos.join(', ')));
+      if (p.obs) info.appendChild(el('div', '', p.obs));
+      if (p.data && (p.data < v.inicio || p.data > v.fim)) info.appendChild(el('div', '', 'Este dia está fora das datas da viagem.'));
+      l.appendChild(info);
+    }
+    box.appendChild(l);
+  });
+  contarImp();
+}
+async function salvarImportacao() {
+  const sel = impItens.filter(p => p.usar);
+  if (!sel.length) return;
+  const ruim = sel.find(p => !p.data) ? 'Escolha o dia de todas as paradas marcadas, ou desmarque as que não quiser.'
+    : sel.find(p => !p.titulo) ? 'Há uma parada marcada sem nome.' : '';
+  if (ruim) { $('imp-erro').textContent = ruim; $('imp-erro').scrollIntoView({ block: 'center' }); return; }
+  if (impModo === 'trocar') {
+    const n = estado.roteiro.length;
+    const ok = await perguntar({ titulo: 'Trocar o roteiro atual?', texto: `${n === 1 ? 'A parada que está no roteiro será apagada' : `As ${n} paradas que estão no roteiro serão apagadas`}. Os gastos já lançados continuam.`, sim: 'Trocar', nao: 'Cancelar', perigo: true });
+    if (!ok) return;
+    // Guarda a ligação com os gastos já lançados das paradas que se repetem
+    sel.forEach(p => {
+      const velha = estado.roteiro.find(x => x.data === p.data && x.hora === p.hora && p2(x.titulo) === p2(p.titulo));
+      if (velha) p.gastos = velha.gastos;
+    });
+    estado.roteiro = [];
+  }
+  sel.forEach(p => {
+    const { usar, dup, ...d } = p;
+    estado.roteiro.push({ ...d, tipo: Importador.tipoDaParada(d), id: novoId(), gastos: d.gastos || {} });
+  });
+  salvar();
+  rotDia = sel.map(p => p.data).sort()[0];
+  rotTudo = false;
+  statusImp(`${sel.length} ${sel.length === 1 ? 'parada importada' : 'paradas importadas'}.`, 'ok');
+  impItens = [];
+  voltarHoje();   // volta para o roteiro
+}
+
+async function baixarModelo() {
+  try {
+    const X = await carregarLib('XLSX', 'xlsx/xlsx.core.min.js');
+    const d = estado.viagem.inicio;
+    const ws = X.utils.aoa_to_sheet([
+      ['Data', 'Hora', 'Atração', 'Observação', 'Endereço', 'Ingresso por pessoa', 'Pessoas', 'Refeição', 'Estacionamento', 'Já comprado'],
+      [formatarData(d), '09:00', 'Exemplo: parque', 'Chegar cedo', '', 50, 2, '', 30, 'Não'],
+      [formatarData(d), '12:30', 'Exemplo: almoço', '', '', '', '', 60, '', '']
+    ]);
+    ws['!cols'] = [12, 8, 32, 32, 28, 20, 9, 10, 16, 13].map(wch => ({ wch }));
+    const wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, 'Roteiro');
+    X.writeFile(wb, 'modelo-roteiro.xlsx');
+    statusImp('Modelo salvo na pasta Downloads. Preencha uma linha por parada e envie em Arquivo.', 'ok');
+  } catch (e) {
+    statusImp('Não consegui gerar o modelo. Na primeira vez ele precisa de internet.', 'erro');
+  }
 }
 
 // ---------- Calculadoras ----------
@@ -2599,6 +3568,25 @@ $('gj-arred').addEventListener('change', calcularGorjeta);
 $('gj-menos').onclick = () => { if (gjPessoas > 1) { gjPessoas--; calcularGorjeta(); } };
 $('gj-mais').onclick = () => { if (gjPessoas < 30) { gjPessoas++; calcularGorjeta(); } };
 $('gj-lancar').onclick = lancarGorjeta;
+$('rot-aba-dia').onclick = () => { rotTudo = false; renderRoteiro(); };
+$('rot-aba-tudo').onclick = () => { rotTudo = true; renderRoteiro(); };
+$('rot-add').onclick = () => abrirParada();
+$('imp-btn-arq').onclick = () => $('imp-arq').click();
+$('imp-btn-foto').onclick = () => $('imp-foto').click();
+$('imp-arq').addEventListener('change', e => importarRoteiro(e.target.files));
+$('imp-foto').addEventListener('change', e => importarRoteiro(e.target.files));
+$('imp-modelo').onclick = baixarModelo;
+$('imp-voltar').onclick = voltarHoje;
+$('imp-juntar').onclick = () => mudarModoImp('juntar');
+$('imp-trocar').onclick = () => mudarModoImp('trocar');
+$('imp-salvar').onclick = salvarImportacao;
+$('ri-voltar').onclick = voltarHoje;
+$('ri-salvar').onclick = salvarParada;
+$('ri-apagar').onclick = apagarParada;
+['ri-ing', 'ri-pes', 'ri-ref', 'ri-est'].forEach(id => $(id).addEventListener('input', totalParada));
+$('ri-pago').addEventListener('change', totalParada);
+$('mais-calc').onclick = () => irParaAba('tela-calc');
+$('mais-config').onclick = () => irParaAba('tela-config');
 $('todos-voltar').onclick = voltarHoje;
 $('d-apagar').onclick = apagarDespesa;
 $('d-scan').onclick = () => $('d-foto').click();
