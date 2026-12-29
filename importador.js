@@ -33,7 +33,7 @@
 
   // Lê uma data no começo do texto. Devolve { data, resto } ou null.
   function dataNoInicio(texto, v) {
-    const orig = limpar(texto).replace(/^[•·▪●*#>|_—–-]+\s*/, '');
+    const orig = limpar(texto).replace(/^[•◦○·▪●*#>|_—–-]+\s*/, '');
     const t = semAcento(orig);
     if (t.length !== orig.length) return null;
     let i = 0;
@@ -77,7 +77,7 @@
       }
     }
     // "dom 14"
-    if (s && (m = c.match(/^(\d{1,2})(?![\d:h/.,])/))) {
+    if (s && (m = c.match(/^(\d{1,2})(?![\dh/.]|[:,]\d)/))) {
       const d = diaDoMes(+m[1], v);
       if (d) return { data: d, resto: fim(m[0].length) };
     }
@@ -96,7 +96,7 @@
   // ---------- Horas ----------
   const RE_HORA = /^(?:as\s+)?(\d{1,2})(?:\s*(?::|h)\s*([0-5]\d)(?!\d)(?::[0-5]\d)?\s*(?:min|h|hrs)?|\s*(?:h(?:oras|rs)?\b))?\s*(a\.?m\.?|p\.?m\.?)?(?![a-z0-9])/;
   function horaNoInicio(texto) {
-    const orig = limpar(texto).replace(/^[•·▪●*#>|_—–-]+\s*/, '');
+    const orig = limpar(texto).replace(/^[•◦○·▪●*#>|_—–-]+\s*/, '');
     const t = semAcento(orig);
     if (t.length !== orig.length) return null;
     const m = t.match(RE_HORA);
@@ -189,8 +189,9 @@
     return 'lugar';
   }
   function finalizar(p) {
-    p.titulo = limpar(p.titulo).replace(/^[\s,:;|–—-]+|[\s,:;|–—-]+$/g, '').slice(0, 120);
-    p.obs = limpar(p.obs).slice(0, 300);
+    p.titulo = limpar(p.titulo).replace(/^[\s,:;|–—-]+|[\s,:;|–—-]+$/g, '').replace(/([^.])\.$/, '$1').slice(0, 120);
+    p.titulo = p.titulo.charAt(0).toUpperCase() + p.titulo.slice(1);
+    p.obs = limpar(p.obs).slice(0, 600);
     p.endereco = limpar(p.endereco).slice(0, 160);
     ['ingresso', 'refeicao', 'estacionamento'].forEach(k => { p[k] = Math.round((p[k] || 0) * 100) / 100; });
     p.pessoas = p.pessoas > 0 ? Math.min(99, Math.round(p.pessoas)) : 1;
@@ -330,14 +331,39 @@
   const tirarRotulos = t => (RE_ROTULOS.test(t) ? '' : t);
 
   // ---------- Texto corrido ----------
+  // Junta as linhas quebradas de cada tópico, quando o texto é feito de tópicos com hora ("• 7h00: sair do hotel")
+  const RE_MARCA = /^[•◦○·▪●*—–-]\s*/;
+  function arrumarLinhas(linhas, v) {
+    const ls = linhas.map(l => (typeof l === 'string' ? { t: l } : l)).map(l => ({ ...l, t: limpar(l.t) })).filter(l => l.t && !/^\d{1,3}\s+\/\s+\d{1,3}$/.test(l.t))
+      .map(l => ({ ...l, marca: RE_MARCA.test(l.t), dia: !!dataNoInicio(l.t, v) }));
+    // Título comprido, quebrado em duas linhas
+    for (let i = ls.length - 1; i > 0; i--) {
+      if (ls[i].titulo && ls[i - 1].titulo && !ls[i].dia && !horaNoInicio(ls[i].t)) { ls[i - 1].t += ' ' + ls[i].t; ls.splice(i, 1); }
+    }
+    const topicos = ls.filter(l => l.marca && !l.dia && horaNoInicio(l.t)).length;
+    if (topicos < 3) return { ls, topicos: false };
+    const diasSoltos = ls.filter(l => l.dia && !l.marca).length;
+    const saida = [];
+    ls.forEach(l => {
+      const u = saida[saida.length - 1];
+      if (!l.marca && !l.dia && !l.titulo && u && u.marca) { u.t += ' ' + l.t; return; }
+      saida.push({ ...l });
+    });
+    // Se os dias são títulos, uma data dentro de um tópico é só um comentário
+    return { ls: saida.map(l => ({ ...l, comentario: l.marca && l.dia && diasSoltos > 1 })), topicos: true };
+  }
+
   function lerTexto(linhas, v, op) {
+    const arr = arrumarLinhas(linhas, v);
+    let notas = [];
     const itens = [];
     let dia = (op && op.dia) || null, tituloDia = '', doDia = 0, atual = null;
     const fecharDia = () => {
-      if (dia && tituloDia && !doDia) {                  // dia que só tem título
+      if (dia && tituloDia && !doDia && !(arr.topicos && itens.some(p => p.data === dia && p.hora))) {   // dia que só tem título
         const e = extrairPrecos(tituloDia);
-        itens.push(Object.assign(nova(), { data: dia, titulo: e.texto, ingresso: e.ingresso, pessoas: e.pessoas, refeicao: e.refeicao, estacionamento: e.estacionamento, pago: RE_PAGO.test(semAcento(tituloDia)) }));
+        itens.push(Object.assign(nova(), { data: dia, titulo: e.texto, ingresso: e.ingresso, pessoas: e.pessoas, refeicao: e.refeicao, estacionamento: e.estacionamento, pago: RE_PAGO.test(semAcento(tituloDia)), obs: notas.join(' ') }));
       }
+      notas = [];
     };
     const criar = (hora, resto) => {
       const e = extrairPrecos(resto);
@@ -355,12 +381,17 @@
         const k = p.titulo.search(/[,;+(]/);
         if (k > 2 && !tirarRotulos(p.titulo.slice(k))) p.titulo = p.titulo.slice(0, k);
       }
+      if (arr.topicos && !doDia && tituloDia) notas.unshift(tituloDia.replace(/\.?$/, '.'));
+      if (notas.length) { p.obs = [p.obs, ...notas].filter(Boolean).join(' '); notas = []; }
       itens.push(p); atual = p; doDia++;
     };
-    linhas.forEach(bruta => {
-      const l = limpar(bruta);
+    arr.ls.forEach(bruta => {
+      const l = bruta.t;
+      if (bruta.comentario) return;
+      // Título de outra seção ("O que falta conferir"): o dia acabou
+      if (bruta.titulo && !bruta.dia && !horaNoInicio(l) && !(dia && !tituloDia && !doDia)) { fecharDia(); dia = null; tituloDia = ''; doDia = 0; atual = null; return; }
       if (!l || /^(p[aá]gina|page)\s*\d+|^\d{1,3}(\s*(de|of)\s*\d{1,3})?$/i.test(l)) return;
-      const marcador = /^[•·▪●*—–-]\s*/.test(l);
+      const marcador = /^[•◦○·▪●*—–-]\s*/.test(l);
       const d = dataNoInicio(l, v);
       if (d) {
         const h = horaNoInicio(d.resto);
@@ -377,19 +408,26 @@
       if (h) { atual = Object.assign(nova(), { data: dia, hora: h.hora }); itens.push(atual); doDia++; return; }
       const e = extrairPrecos(l);
       const temPreco = e.ingresso || e.refeicao || e.estacionamento;
-      if (RE_TOTAL.test(semAcento(l.replace(/^[•·▪●*—–-]\s*/, '')))) return;
+      if (RE_TOTAL.test(semAcento(l.replace(/^[•◦○·▪●*—–-]\s*/, '')))) return;
       if (atual && !atual.titulo) { atual.titulo = e.texto; ['ingresso', 'refeicao', 'estacionamento'].forEach(k => { atual[k] += e[k]; }); atual.pessoas = e.pessoas; return; }
-      const sobra = tirarRotulos(e.texto.replace(/^[•·▪●*—–-]\s*/, ''));
+      const sobra = tirarRotulos(e.texto.replace(/^[•◦○·▪●*—–-]\s*/, ''));
       if (temPreco && atual && (!marcador || !sobra)) {
         ['ingresso', 'refeicao', 'estacionamento'].forEach(k => { atual[k] += e[k]; });
         if (e.pessoas > 1) atual.pessoas = e.pessoas;
         if (sobra) atual.obs += (atual.obs ? '. ' : '') + sobra;
         return;
       }
+      // Tópico sem hora no meio de tópicos com hora: é observação da parada
+      if (dia && arr.topicos && !temPreco) {
+        const nota = l.replace(RE_MARCA, '');
+        if (atual) atual.obs += (atual.obs ? ' ' : '') + nota;
+        else notas.push(nota);
+        return;
+      }
       if (!dia) return;                                  // capa e introdução, antes do primeiro dia
       if (temPreco || marcador || !atual) {
         if (!temPreco && !marcador && !tituloDia && !doDia) { tituloDia = l; return; }
-        criar('', l.replace(/^[•·▪●*—–-]\s*/, ''));
+        criar('', l.replace(/^[•◦○·▪●*—–-]\s*/, ''));
         return;
       }
       if (RE_PAGO.test(semAcento(l))) atual.pago = true;
@@ -444,8 +482,11 @@
       return Object.assign(cs.map(c => ({ x0: c.x0, x1: c.x1, t: limpar(c.t) })).filter(c => c.t), { y: l.y, h: l.h });
     }).filter(l => l.length);
   }
-  function dePaginas(paginas, v) {
-    let mapaX = null;
+  function dePaginas(paginas, v, op) {
+    op = op || {};
+    let mapaX = null, naTabela = false;
+    const alturas = op.pdf ? paginas.flat().filter(p => p.t.trim().length > 3).map(p => p.h).sort((a, b) => a - b) : [];
+    const corpo = alturas[Math.floor(alturas.length / 2)] || 0;   // tamanho da letra do texto comum
     const texto = [], tabela = [];
     const ehCab = cs => cs.length >= 3 && lerCabecalho(cs.map(c => ({ w: c.t })));
     paginas.forEach(pg => {
@@ -472,7 +513,12 @@
         }
       }
       ls.forEach((cs, n) => {
-        texto.push(cs.map((c, i) => (i && i >= cs.length - 3 && /^\d{1,5}[.,]\d{2}$/.test(c.t) ? '$' + c.t : c.t)).reduce((t, c, i) => t + (i ? (/^\$/.test(c) || i < 2 && !/[a-zà-ú]{3}/i.test(t) || !/[a-zà-ú]{3}/i.test(c) || cs[i].x0 - cs[i - 1].x1 < cs.h * 1.6 ? '  ' : ' – ') : '') + c, ''));
+        const junto = cs.map((c, i) => (i && i >= cs.length - 3 && /^\d{1,5}[.,]\d{2}$/.test(c.t) ? '$' + c.t : c.t)).reduce((t, c, i) => t + (i ? (/^\$/.test(c) || i < 2 && !/[a-zà-ú]{3}/i.test(t) || !/[a-zà-ú]{3}/i.test(c) || cs[i].x0 - cs[i - 1].x1 < cs.h * 1.6 ? '  ' : ' – ') : '') + c, '');
+        const titulo = corpo > 0 && cs.h > corpo * 1.12;
+        // No texto corrido, pula a tabela de resumo (vai do cabeçalho até o próximo título ou tópico)
+        if (usadas.has(n)) naTabela = true;
+        else if (naTabela && op.pdf && (titulo || RE_MARCA.test(cs[0].t))) naTabela = false;
+        if (!(naTabela && op.pdf)) texto.push({ t: junto, titulo });
         if (!mapaX || usadas.has(n)) return;
         const l = mapaX.map(() => null);
         cs.forEach(c => {
@@ -494,7 +540,12 @@
     });
     if (mapaX) {
       const t = lerTabela(tabela, v, { quebrada: true });
-      if (t && t.length) return t;
+      if (t && t.length) {
+        // Tabela só de resumo e o detalhe no texto: fica com o que tem mais horários
+        const x = op.pdf ? lerTexto(texto, v) : [];
+        const comHora = l => l.filter(p => p.data && p.hora).length;
+        return comHora(x) > comHora(t) ? x : t;
+      }
     }
     return lerTexto(texto, v);
   }
