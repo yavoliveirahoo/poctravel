@@ -177,8 +177,8 @@
   // ---------- Tipo da parada (define o ícone) ----------
   function tipoDaParada(p) {
     const t = semAcento(p.titulo);
-    if (/\b(voo|flight|aeroporto|airport|embarque|desembarque|lax|yvr|chegada no|pouso)\b/.test(t)) return 'aviao';
-    if (/\ba pe\b|caminh|walk/.test(t)) return 'lugar';
+    if (/\b(voo|flight|aeroporto|airport|embarque|desembarque|lax|yvr|chegada no|pouso)\b/.test(t) && !/hotel/.test(t)) return 'aviao';
+    if (/\ba pe\b|caminh|\bwalk(ing)?\b/.test(t)) return 'lugar';
     if (/hotel|check.?in|check.?out|hosped|airbnb|pousada/.test(t) && !/jantar|almoc|cafe/.test(t)) return 'cama';
     if (/almoc|jantar|\bcafe\b|lanche|refei|restaurante|lunch|dinner|breakfast/.test(t)) return 'refeicao';
     if (/estacion|parking/.test(t)) return 'estacionamento';
